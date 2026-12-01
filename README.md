@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Synthetic network model, load/generation actors, accounting engine, scenario runner. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Model a toy isolated grid with discrete time and integer energy accounting; simulate demand and capacity scenarios; no connection to actual grid equipment.
+
+### Executable acceptance workload
+Run generated demand and supply profiles, compare energy accounting, flag unmet demand and capacity constraints.
+
+### Formal obligations
+Energy balance under simplified model, capacity constraints and explicit infeasibility. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Scenarios/sec, event latency and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
